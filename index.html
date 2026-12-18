@@ -19,7 +19,7 @@
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://florianloyns.com/sozialversicherungs-trainer/">
-<meta property="og:title" content="Sozialversicherungs-Trainer">
+<meta property="og:title" content="Sozialversicherungs-Trainer">
 <meta property="og:description" content="Die fünf Säulen der Sozialversicherung lernen und an 15 Fällen üben. Für die Pflegeausbildung, Stand 2027.">
 <meta property="og:image" content="https://florianloyns.com/sozialversicherungs-trainer/og-image-2.png">
 <meta property="og:image:width" content="1200">
@@ -43,7 +43,7 @@
   --card: #ffffff;
   --ink: #0b1818;
   --body: #2d3d3d;
-  --muted: #6b7b7b;
+  --muted: #566565;
   --border: #e4eae9;
   --green: #639922;
   --green-soft: #EAF3DE;
@@ -60,7 +60,7 @@
     --card: #14252a;
     --ink: #eef2f1;
     --body: #b8c2c1;
-    --muted: #7c8b8a;
+    --muted: #93a3a2;
     --border: #1f3030;
     --teal-light: #1a3033;
     --teal-soft: #1e3d3f;
@@ -75,7 +75,7 @@ html.dark {
   --card: #14252a;
   --ink: #eef2f1;
   --body: #b8c2c1;
-  --muted: #7c8b8a;
+  --muted: #93a3a2;
   --border: #1f3030;
   --teal-light: #1a3033;
   --teal-soft: #1e3d3f;
@@ -252,7 +252,7 @@ button { font: inherit; color: inherit; }
   line-height: 1;
 }
 .pillar .sgb {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
   font-weight: 600;
@@ -269,7 +269,7 @@ button { font: inherit; color: inherit; }
 
 .pillars-base {
   text-align: center;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--teal);
   letter-spacing: .08em;
@@ -323,7 +323,7 @@ button { font: inherit; color: inherit; }
 }
 .detail-row:last-child { border-bottom: 0; padding-bottom: 0; }
 .detail-label {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--muted);
   letter-spacing: .04em;
@@ -362,7 +362,7 @@ button { font: inherit; color: inherit; }
 .quiz-difficulty {
   display: inline-flex;
   align-items: center;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: .05em;
@@ -557,7 +557,7 @@ button { font: inherit; color: inherit; }
 
 .footer {
   text-align: center;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
   padding: 4px 0 14px;
   letter-spacing: .02em;
@@ -585,6 +585,31 @@ button { font: inherit; color: inherit; }
 .detail-sgb, .quiz-difficulty { border-radius: 8px !important; }
 .quiz-verdict { font-weight: 700; color: var(--ink); display: block; margin-bottom: 4px; }
 .footer a { display: inline-block; padding: 15px 8px; }
+/* Design-Prüfung: Kontrast, Mindestschrift, Hauptknopf in Reichweite */
+.quiz-difficulty.diff-1 { color: #3f6212; }
+.quiz-difficulty.diff-2 { color: #92400e; }
+.quiz-difficulty.diff-3 { color: #991b1b; }
+.quiz-btn.wrong .quiz-abbr { background: #b42318; border-color: #b42318; }
+.quiz-btn.correct .quiz-abbr { background: #4d7c0f; border-color: #4d7c0f; }
+html.dark .pillars-base, html.dark .detail-sgb { color: #8fd6d2; }
+html.dark .quiz-difficulty.diff-1 { color: #bef264; }
+html.dark .quiz-difficulty.diff-2 { color: #fcd34d; }
+html.dark .quiz-difficulty.diff-3 { color: #fca5a5; }
+@media (prefers-color-scheme: dark) {
+  html:not(.light) .pillars-base, html:not(.light) .detail-sgb { color: #8fd6d2; }
+  html:not(.light) .quiz-difficulty.diff-1 { color: #bef264; }
+  html:not(.light) .quiz-difficulty.diff-2 { color: #fcd34d; }
+  html:not(.light) .quiz-difficulty.diff-3 { color: #fca5a5; }
+}
+@media (max-width: 640px) {
+  .quiz-card .submit-btn { position: sticky; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 5; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+}
+.review { text-align: left; margin-top: 4px; }
+.review h3 { margin: 0 0 8px; font-size: 15px; color: var(--ink); }
+.review-item { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; }
+.review-item p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--body, var(--ink)); }
+.review-item .review-answer { margin-top: 6px; font-size: 14px; color: var(--muted); }
+.review-item .review-answer strong { color: var(--ink); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
 </style>
 </head>
@@ -738,6 +763,7 @@ if ('serviceWorker' in navigator) {
   let quizSelected = null;
   let quizSubmitted = false;
   let quizScore = 0;
+  let quizWrong = [];
 
   // ===== Modus-Reiter =====
   document.querySelectorAll('#mode-menu button').forEach(b => {
@@ -749,6 +775,7 @@ if ('serviceWorker' in navigator) {
         quizSelected = null;
         quizSubmitted = false;
         quizScore = 0;
+        quizWrong = [];
       }
       render();
     });
@@ -814,6 +841,11 @@ if ('serviceWorker' in navigator) {
       b.addEventListener('click', () => {
         activeSaule = b.dataset.key;
         renderLearn();
+        const card = document.querySelector('.detail-card');
+        if (card && card.getBoundingClientRect().top > window.innerHeight - 140) {
+          const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          document.querySelector('.pillars-wrap').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+        }
       });
     });
   }
@@ -881,6 +913,7 @@ if ('serviceWorker' in navigator) {
         const correct = quizSelected === sz.expected;
         // Schwerere Fragen geben mehr Punkte
         if (correct) quizScore += sz.difficulty;
+        else quizWrong.push(quizCurrent);
 
         document.querySelectorAll('#quiz-options .quiz-btn').forEach(b => {
           b.classList.remove('active');
@@ -916,12 +949,14 @@ if ('serviceWorker' in navigator) {
         <p class="end-detail">Leichte Fragen zählen 1 Punkt, mittlere 2, schwere 3. Wiederhole vor Klausuren vor allem die Stolperfallen.</p>
         <button class="end-restart" id="end-restart">Übung neu starten</button>
       </div>
+      ${quizWrong.length ? `<div class="review"><h3>Diese Fälle noch einmal ansehen</h3>${quizWrong.map(i => `<div class="review-item"><p>${SZENARIEN[i].text}</p><p class="review-answer">Zuständig: <strong>${SAEULEN[SZENARIEN[i].expected].name}</strong></p></div>`).join('')}</div>` : ''}
     `;
     $('end-restart').addEventListener('click', () => {
       quizCurrent = 0;
       quizSelected = null;
       quizSubmitted = false;
       quizScore = 0;
+      quizWrong = [];
       renderQuiz();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
