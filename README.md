@@ -3,23 +3,23 @@
 **Die fünf Säulen der deutschen Sozialversicherung interaktiv lernen — Lerntool für die Pflegeausbildung**
 
 [![Code: MIT](https://img.shields.io/badge/Code-MIT-green.svg)](LICENSE) [![Inhalte: CC BY-SA 4.0](https://img.shields.io/badge/Inhalte-CC%20BY--SA%204.0-blue.svg)](LICENSE-CONTENT.md)
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-blue)](https://florianloyns.github.io/sozialversicherungs-trainer/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-blue)](https://florianloyns.com/sozialversicherungs-trainer/)
 ![Keine Abhängigkeiten](https://img.shields.io/badge/Abh%C3%A4ngigkeiten-keine-brightgreen)
 ![PWA](https://img.shields.io/badge/PWA-offline--f%C3%A4hig-teal)
 
 Eine browser-basierte App für Pflege-Auszubildende: die fünf Säulen der Sozialversicherung (Kranken-, Pflege-, Renten-, Unfall-, Arbeitslosenversicherung) als visuelle Tempel-Architektur erkunden — Säule anklicken, Detail-Karte erscheint mit Träger, Beitragssatz, Versichertenkreis, Leistungen und historischer Einordnung. Plus Übungs-Modus mit gestaffelten Schwierigkeitsgraden für die Examensvorbereitung.
 
-**[Jetzt lernen](https://florianloyns.github.io/sozialversicherungs-trainer/)**
+**[Jetzt lernen](https://florianloyns.com/sozialversicherungs-trainer/)**
 
 ## Was die App enthält
 
-Die fünf Säulen nach Stand 2025:
+Die fünf Säulen nach Stand Januar 2027:
 
-- **Krankenversicherung** (KV) — SGB V, 14,6 % + Zusatzbeitrag (~ 2,5 %), inkl. Familienversicherung und Krankengeld-Höhe
-- **Pflegeversicherung** (PV) — SGB XI, 3,4 % (mit Kindern) bis 4,0 % (kinderlos), mit Hinweis auf Kinder-Abstaffelung und 5 Pflegegrade
+- **Krankenversicherung** (KV) — SGB V, 14,6 % plus Zusatzbeitrag (2027 im Durchschnitt 2,9 %), inkl. Familienversicherung und Krankengeld-Höhe
+- **Pflegeversicherung** (PV) — SGB XI, 3,6 % (mit Kind) bis 4,5 % (kinderlos, seit 2027), mit Hinweis auf Kinder-Abstaffelung und 5 Pflegegrade
 - **Rentenversicherung** (RV) — SGB VI, 18,6 %, Wartezeit 5 Jahre für Regelaltersrente
 - **Unfallversicherung** (UV) — SGB VII, allein vom Arbeitgeber getragen
-- **Arbeitslosenversicherung** (AV) — SGB III, 2,6 %, Anspruch ALG I ab 12 Monaten Beitragszeit, mit Abgrenzung zum steuerfinanzierten Bürgergeld (SGB II)
+- **Arbeitslosenversicherung** (AV) — SGB III, 2,6 %, Anspruch ALG I ab 12 Monaten Beitragszeit, mit Abgrenzung zum steuerfinanzierten Grundsicherungsgeld (SGB II, bis Juni 2026 „Bürgergeld“)
 
 Pro Säule werden zusätzlich Träger, Versichertenkreis, wesentliche Leistungen, abgesichertes Risiko und das **Einführungsjahr** (1883 KV bis 1995 PV) erläutert.
 
