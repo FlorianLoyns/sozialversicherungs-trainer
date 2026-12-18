@@ -612,6 +612,11 @@ html.dark .quiz-difficulty.diff-3 { color: #fca5a5; }
 .review-item .review-answer strong { color: var(--ink); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
 .detail-sgb, .quiz-difficulty { border-radius: 6px; }
+
+/* Hinweis als Karte mit Überschrift (Hausstandard) */
+.note-card { display: block; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; text-align: left; }
+.note-title { margin: 0 0 4px; font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.35; }
+.note-body { font-size: 13px; line-height: 1.55; color: var(--body); margin: 0; }
 </style>
 <script type="application/ld+json">
 {
@@ -690,10 +695,8 @@ html.dark .quiz-difficulty.diff-3 { color: #fca5a5; }
   <div id="content"></div>
 
   <div class="note-card">
-    <div class="note-icon">i</div>
-    <div class="note-body">
-      <strong>Zum Lernen, nicht zur Beratung.</strong> Beitragssätze und Grenzwerte haben den Stand Januar 2027 und ändern sich meist jährlich. Bei Fragen zur eigenen Versicherung helfen die Krankenkasse, der zuständige Träger oder eine unabhängige Sozialberatung. Quellen: SGB III, V, VI, VII und XI; Sozialversicherungsrechengrößen-Verordnung 2027; Bekanntmachung des durchschnittlichen Zusatzbeitragssatzes 2027 (BMG).
-    </div>
+    <p class="note-title">Zum Lernen, nicht zur Beratung</p>
+    <p class="note-body">Beitragssätze und Grenzwerte haben den Stand Januar 2027 und ändern sich meist jährlich. Bei Fragen zur eigenen Versicherung helfen die Krankenkasse, der zuständige Träger oder eine unabhängige Sozialberatung. Quellen: SGB III, V, VI, VII und XI; Sozialversicherungsrechengrößen-Verordnung 2027; Bekanntmachung des durchschnittlichen Zusatzbeitragssatzes 2027 (BMG).</p>
   </div>
 
   <div class="footer">
