@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sozialversicherungs-trainer-v10';
+const CACHE_NAME = 'sozialversicherungs-trainer-v11';
 const ASSETS = [
   './',
   './index.html',
